@@ -1,0 +1,76 @@
+
+# 1 - Implementação de chat normal 
+
+### Inicio
+- Criar um venv
+- `Pip install openia azure credential`
+
+### Autenticação
+- Além do DefaultAzureCredential, precisa de um get bearer token, pois para acessar o modelo é necessário configurar essa autenticação
+
+### Client
+- usa o endpoint da Azure 
+- usa a autenticação
+
+### System Prompt:
+- para especificar ao modelo qual comportamento ele deve adotar, qual tom , sua função, e etc. 
+
+### Conversa:
+- o papel do individuo + o conteúdo da mensagem 
+
+### Loop:
+- adiciono a mensagem do usuário na conversa 
+- uso a api do modelo para pegar a resposta do modelo perante a conversa
+- e adiciono a resposta do modelo a conversa
+
+---
+# 2 - Implementação de chat com agente
+
+### Inicio
+- Estar num projeto foundry > Discover > models > escolha um modelo > deploy > definição de instructions > definição de tools > definição de knowledge (files > Save as agent)
+    - no YAML fica as definições 
+    - Publish > preview web app
+    - para continuar no código: selecionar "</> Continue in code"
+- biuld agent 
+- system prompt
+- salvar -> enpoint para usar no código 
+
+### Autenticação
+- uso o DefaultAzureCredencial para pegar meu token Azure
+- mas não há configuração de token, pois vou bater na porta do projeto Azure 
+
+### Client - PROJETO 
+- não vou usar a api do modelo, mas sim um projeto Azure de agente 
+- uso do endpoint do projeto
+- uso de autenticação (token)
+
+### Client - AGENTE
+- para além do projeto, preciso de um client para o modelo, que está dentro do projeto e já não precisa mais de autenticação
+
+`openai_client = project_client.get_openai_client()`
+
+### Conversa:
+- estabeleço um id para as mensagens, a cada resposta do modelo, eu mudo o id
+- dentro do loop, mando para o modelo a referentecia da ultima mensagem (previous_id), e ele me retorna uma nova refernencia da mensagem atual, que será p previous_id da mensagem seguinte 
+
+---
+# 3 - Analise de texto 
+
+### Inicio
+- é possivel duas obordagens de implementação aqui:
+    - usar um agente genérico e adicionar instrução 
+    - ou usar o Azure Language SDK 
+        ```code
+        client.analyze_sentiment(...)
+        client.extract_key_phrases(...)
+        client.recognize_entities(...)
+        client.detect_language(...)
+        ```
+### com o Azure Language SDK:
+- abrir o portal Azure no resource group e deployar o recurso de Linguagem 
+- preparar o .venv
+    - usar o requirements.txt já preparado: `python -m pip install -r requirements.txt`
+- ou no terminal: `python -m pip install azure-ai-textanalytics azure-identity`
+- verificar o IAM do recurso no portal 
+- fazer az login
+- no terminal: `python -m pip install python-dotenv`
