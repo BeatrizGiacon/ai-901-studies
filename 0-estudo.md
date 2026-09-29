@@ -74,3 +74,41 @@
 - verificar o IAM do recurso no portal 
 - fazer az login
 - no terminal: `python -m pip install python-dotenv`
+
+# 4 - Speech to text
+
+### Inicio
+- é possivel visualizar no playground -> pegar o endpoint de code
+- colocar numa variável de ambiente 
+- fazer o `pip install azure-cognitiveservices-speech`
+- e importar a biblioteca do Azure Cognitive Services Speech
+
+### Client
+- usar o endpoint
+- e a autenticação em formato de token
+
+### Exemplo de uso
+- configurar lingua falada
+- habilitar o microfone do computadort
+- fazer o reconhcedor de audio 
+    - qual o microfone
+    - client (speech_config e audio_config)
+- criar o reconhecedor de audio com os handlers de eventos (recognized e recognizing)
+- criar o start e o stop
+- evt.result.text -> pega o evento ("reconhecimento"), em formato de texto
+
+# 5 - Text to Speech
+
+### Inicio
+- pegar o endpoint pelo playground
+- fazer o `pip install azure-cognitiveservices-speech`
+- e importar a biblioteca do Azure Cognitive Services Speech
+
+### Client
+- fazer a configuração com o endpoint e a autenticação em token 
+
+### Uso
+- criar um sintetizador pelo recurso
+- declarar o texto a ser falado
+- pedir ao sintetizador para falar o texto (speak_text_async) e obter o resultado (get)
+- verificar o resultado da síntese de fala (result.reason) e tratar possíveis erros

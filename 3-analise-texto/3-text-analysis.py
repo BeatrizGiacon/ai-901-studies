@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 endpoint = os.getenv("AZURE_LANGUAGE_ENDPOINT")
+#endpoint do recurso de analise de linguagem
 
 client = TextAnalyticsClient(
     endpoint=endpoint,
