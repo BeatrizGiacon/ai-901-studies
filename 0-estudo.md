@@ -75,6 +75,7 @@
 - fazer az login
 - no terminal: `python -m pip install python-dotenv`
 
+---
 # 4 - Speech to text
 
 ### Inicio
@@ -89,7 +90,7 @@
 
 ### Exemplo de uso
 - configurar lingua falada
-- habilitar o microfone do computadort
+- habilitar o microfone do computador
 - fazer o reconhcedor de audio 
     - qual o microfone
     - client (speech_config e audio_config)
@@ -97,6 +98,7 @@
 - criar o start e o stop
 - evt.result.text -> pega o evento ("reconhecimento"), em formato de texto
 
+---
 # 5 - Text to Speech
 
 ### Inicio
@@ -112,3 +114,10 @@
 - declarar o texto a ser falado
 - pedir ao sintetizador para falar o texto (speak_text_async) e obter o resultado (get)
 - verificar o resultado da síntese de fala (result.reason) e tratar possíveis erros
+
+---
+# 6 - Speech to speech 
+- criação de um agente
+- configuração de speech to speech
+- uso da api VoiceLive
+    - abre canal direto de conversa, ondefaz reconhecimento da fala, processa e faz sintese gerando a resposta em formato de aúdio 
