@@ -121,3 +121,27 @@
 - configuração de speech to speech
 - uso da api VoiceLive
     - abre canal direto de conversa, ondefaz reconhecimento da fala, processa e faz sintese gerando a resposta em formato de aúdio 
+
+
+---
+# 7 - Multimodel
+- no Foundry portal é possivel usar o playground com alguns modelos multimodais disponíveis
+- usando a Azure OpenIA Python SDK para analise de imagem:
+    - pip install openai
+    - você tem o fondry key - modo de autenticação
+    - o endpoint do modelo que foi deployado no Foundry portal
+    - e o nome do modelo - dado pelo usuário no Foundry portal
+    - o client é comporsto pela forma de autenticação e o endpoint 
+    - dentro de response: 
+        - fica o nome do modelo, com o imput contendo a role e o conteúdo da mensagem 
+        - o conteúdo pode ser do tipo "input_text" ou "input_image"
+
+
+---
+# 8 - geração de imagem
+- com o modelo deployado no foundry
+- o foundry key, endpoint e nome do modelo -> crio o client com a autenticação e o endpoint configurados
+- crio um prompt que também pode ser um input do usuário
+- e o response é composto pelo nome do modelo, o prompt e a tool principal para tal feito: "image_generation"
+- pega o output
+- e salva em um arquivo
