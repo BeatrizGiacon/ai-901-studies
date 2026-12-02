@@ -2,8 +2,10 @@
 # Copyright (c) Microsoft Corporation. All rights reserved.
 # Licensed under the MIT License.
 # -------------------------------------------------------------------------
+# Rascunho de estudo: execucao real ainda nao validada.
 from __future__ import annotations
 import os
+from pathlib import Path
 import sys
 import argparse
 import asyncio
@@ -41,7 +43,7 @@ if TYPE_CHECKING:
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 # Environment variable loading
-load_dotenv('./.env', override=True)
+load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=True)
 
 # Set up logging
 ## Add folder for logging
@@ -432,7 +434,7 @@ def parse_arguments():
         "--endpoint",
         help="Azure VoiceLive endpoint",
         type=str,
-        default=os.environ.get("AZURE_VOICELIVE_ENDPOINT", "https://your-resource-name.services.ai.azure.com/"),
+        default=os.environ.get("AZURE_VOICELIVE_ENDPOINT") or os.environ.get("AZURE_liveVoice_ENDPOINT"),
     )
 
     parser.add_argument(
@@ -466,7 +468,10 @@ def parse_arguments():
 
     parser.add_argument("--verbose", help="Enable verbose logging", action="store_true")
 
-    return parser.parse_args()
+    args = parser.parse_args()
+    if not args.endpoint:
+        parser.error("Set AZURE_liveVoice_ENDPOINT in .env, AZURE_VOICELIVE_ENDPOINT, or provide --endpoint.")
+    return args
 
 
 def main():

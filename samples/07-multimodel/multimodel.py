@@ -1,10 +1,14 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 from openai import OpenAI
 from azure.identity import DefaultAzureCredential 
 import base64
 from azure.identity import get_bearer_token_provider
 
-endpoint = "https://f-ai-901.services.ai.azure.com/openai/v1"
-deployment_name = "gpt-5.4"
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
 
 token_provider = get_bearer_token_provider(
     DefaultAzureCredential(),

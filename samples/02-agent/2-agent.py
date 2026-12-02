@@ -1,18 +1,21 @@
 # Before running the sample:
 #    pip install azure-ai-projects>=2.1.0
 
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 from azure.identity import DefaultAzureCredential
 from azure.ai.projects import AIProjectClient # para criar um client para o projeto
 
-endpoint = "https://f-ai-901.services.ai.azure.com/api/projects/proj-ai-901-studies"
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+endpoint = os.environ["AZURE_PROJECT_ENDPOINT"]
+my_agent = os.environ["AZURE_AGENT_NAME"]
 
 #um client que aponta para o projeto em si, não o agente diretamente -> é para acessar recursos do projeto
 project_client = AIProjectClient(
     endpoint=endpoint,
     credential=DefaultAzureCredential(),
 )
-
-my_agent = "ai901agent"
 
 #busca o agente no serviço: valida que ele existe e retorna os metadados (nome, versao, modelo, instrucoes)
 #se o nome estiver errado, o erro aparece aqui, e nao la no meio do chat

@@ -4,8 +4,14 @@ __pycache__/
 
 # Ambiente
 .env
+.env.*
+!.env.example
 .venv/
 venv/
+
+# Logs locais
+logs/
+*.log
 
 # Editor
 .vscode/

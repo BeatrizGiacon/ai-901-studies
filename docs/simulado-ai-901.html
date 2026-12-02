@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-901 | Simulado de coding</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #172638; background: #f2f5fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 900px; margin: auto; padding: 32px 20px 60px; }
+    header { margin-bottom: 24px; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 10px 0; }
+    h2 { font-size: 1.4rem; }
+    p { line-height: 1.6; }
+    a { color: #005a9e; }
+    .tag { color: #005a9e; font-weight: 700; letter-spacing: .08em; }
+    .muted { color: #506074; }
+    .toolbar { position: sticky; top: 0; z-index: 1; background: #fff; padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 4px 16px #1726380d; }
+    .toolbar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    progress { display: block; width: 100%; height: 10px; margin-top: 14px; accent-color: #0078d4; }
+    button { border: 0; border-radius: 8px; padding: 12px 20px; font: inherit; font-weight: 600; background: #005a9e; color: white; cursor: pointer; }
+    button:hover { background: #004578; }
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 3px solid #0078d4; outline-offset: 4px; }
+    fieldset { min-width: 0; margin: 0 0 22px; padding: 22px; background: white; border: 1px solid #cbd5e1; border-radius: 12px; }
+    legend { font-weight: 700; padding: 0 8px; font-size: 1.05rem; }
+    .category { font-size: .85rem; color: #506074; margin: 0 0 10px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #142235; color: #edf4ff; padding: 18px; border-radius: 8px; line-height: 1.5; font-size: .9rem; }
+    code { font-family: Consolas, monospace; }
+    .option { display: flex; align-items: baseline; gap: 12px; padding: 13px; border: 1px solid #cbd5e1; border-radius: 8px; margin-top: 10px; line-height: 1.5; cursor: pointer; overflow-wrap: anywhere; }
+    .option:hover { background: #f2f7ff; }
+    .option:has(input:checked) { border-color: #005a9e; background: #edf5ff; }
+    input[type="radio"] { flex-shrink: 0; accent-color: #005a9e; }
+    .missing { border: 2px solid #b42318; }
+    .correct { border: 2px solid #18753c; }
+    .incorrect { border: 2px solid #b42318; }
+    .feedback { margin-top: 16px; padding: 16px; border-radius: 8px; background: #f2f5fa; }
+    .feedback p { margin: 8px 0; }
+    .status-correct { color: #146332; font-weight: 700; }
+    .status-incorrect, #validation { color: #a11910; font-weight: 600; }
+    #validation:empty { display: none; }
+    #results { background: white; border: 2px solid #005a9e; border-radius: 12px; padding: 24px; margin-bottom: 28px; scroll-margin-top: 140px; }
+    #percentage { font-size: 3rem; font-weight: 750; color: #005a9e; margin: 0; }
+    #error-list { line-height: 1.8; padding-left: 22px; }
+    fieldset { scroll-margin-top: 150px; }
+    .footer-note { margin-top: 28px; font-size: .9rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 480px) { main { padding: 20px 12px 40px; } fieldset { padding: 16px; } .toolbar button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="tag">AI-901 · PRÁTICA DE PYTHON E FOUNDRY</span>
+      <h1>Simulado de coding</h1>
+      <p>20 questões para praticar. Marque uma alternativa por questão e clique em <strong>Finalizar e ver resultado</strong> quando tiver respondido todas.</p>
+      <p class="muted">O gabarito fica oculto até a finalização. Os trechos pressupõem clientes, imports e recursos configurados. Questões autorais, não questões reais da prova.</p>
+    </header>
+    <noscript><p>Ative o JavaScript no navegador para responder e corrigir este simulado.</p></noscript>
+    <form id="quiz" novalidate>
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <strong id="progress-text" aria-live="polite">0 de 20 respondidas</strong>
+          <button id="finish" type="submit">Finalizar e ver resultado</button>
+        </div>
+        <progress id="progress" max="20" value="0" aria-label="Questões respondidas"></progress>
+        <p id="validation" role="alert"></p>
+      </div>
+      <section id="results" hidden tabindex="-1" aria-labelledby="results-title">
+        <h2 id="results-title">Seu resultado</h2>
+        <p id="percentage"></p>
+        <p id="score"></p>
+        <h3>Questões que você errou</h3>
+        <ul id="error-list"></ul>
+        <p>Confira abaixo a sua resposta, a alternativa correta e a justificativa de cada questão.</p>
+        <button id="restart" type="button">Refazer o simulado</button>
+      </section>
+      <div id="questions"></div>
+    </form>
+    <footer class="footer-note muted">
+      <p>Este simulado cobre o recorte de coding, não toda a ementa nem a pontuação oficial. Funciona offline e não envia suas respostas. Ao recarregar a página, as respostas são apagadas.</p>
+      <p>Referências:
+        <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901" target="_blank" rel="noopener noreferrer">Ementa AI-901</a> ·
+        <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/chatgpt?pivots=programming-language-python" target="_blank" rel="noopener noreferrer">Chat Completions</a> ·
+        <a href="https://learn.microsoft.com/azure/ai-services/speech-service/get-started-speech-to-text?pivots=programming-language-python" target="_blank" rel="noopener noreferrer">Speech</a> ·
+        <a href="https://learn.microsoft.com/azure/ai-services/content-understanding/tutorial/create-custom-analyzer?pivots=programming-language-python" target="_blank" rel="noopener noreferrer">Content Understanding</a>
+      </p>
+    </footer>
+  </main>
+  <script>
+    "use strict";
+
+    const questions = [
+      {
+        title: "Leitura de configuração", category: "Python e configuração",
+        prompt: "Se a variável de ambiente não estiver definida, o que acontece?",
+        code: 'import os\n\nendpoint = os.environ["AZURE_ENDPOINT"]',
+        options: ["endpoint recebe uma string vazia.", "Python solicita o endpoint pelo teclado.", "É lançada uma exceção KeyError.", "O SDK encontra automaticamente um recurso Azure."],
+        answer: 2,
+        explanation: 'O acesso por os.environ["..."] lança KeyError se a variável não existir. Não há descoberta automática do endpoint nem valor vazio nesse acesso.'
+      },
+      {
+        title: "Listas e dicionários", category: "Python e configuração",
+        prompt: 'Qual expressão retorna "O que é IA generativa?"?',
+        code: 'messages = [\n    {"role": "system", "content": "Responda em português."},\n    {"role": "user", "content": "O que é IA generativa?"}\n]',
+        options: ['messages["user"]', 'messages[1]["content"]', 'messages[0]["content"]', "messages.content[1]"],
+        answer: 1,
+        explanation: 'Listas usam índices a partir de zero. O índice 1 seleciona o segundo dicionário, e a chave "content" acessa seu texto. O índice 0 selecionaria a instrução de sistema.'
+      },
+      {
+        title: "Autenticação", category: "Python e configuração",
+        prompt: "Uma aplicação deve autenticar no Azure com Microsoft Entra ID, sem gravar uma chave no código. Qual opção é apropriada?",
+        options: ["Usar o nome da assinatura como senha.", "Remover a autenticação porque o endpoint é HTTPS.", "Colocar uma chave no código e ocultar o arquivo no editor.", "Usar DefaultAzureCredential com as permissões necessárias no recurso."],
+        answer: 3,
+        explanation: "DefaultAzureCredential pode obter credenciais Microsoft Entra ID a partir dos mecanismos disponíveis no ambiente. A identidade também precisa de autorização no recurso. HTTPS protege o transporte, mas não substitui a autenticação."
+      },
+      {
+        title: "Nome da implantação", category: "Chat e agentes",
+        prompt: "O modelo foi implantado no Azure com o nome chat-estudos. O que deve preencher a lacuna?",
+        code: 'response = client.chat.completions.create(\n    model=________,\n    messages=[\n        {"role": "user", "content": "Explique machine learning."}\n    ]\n)',
+        options: ['"chat-estudos"', "O nome do grupo de recursos.", "A chave de acesso.", "O nome da assinatura Azure."],
+        answer: 0,
+        explanation: "Nesse cenário Azure, model identifica o nome da implantação que atenderá à requisição. Grupo de recursos, assinatura e chave não identificam a implantação nesse parâmetro."
+      },
+      {
+        title: "System prompt", category: "Chat e agentes",
+        prompt: "Uma aplicação precisa orientar o modelo a atuar como tutor e responder de maneira concisa. Onde colocar essa instrução, em uma API que oferece o papel system?",
+        options: ["No parâmetro model.", "Apenas em um comentário Python.", 'Em uma mensagem com "role": "system".', "No endereço do endpoint."],
+        answer: 2,
+        explanation: "A mensagem system orienta o comportamento geral do modelo. Comentários Python não são enviados ao modelo; model e endpoint selecionam recursos, não instruções de comportamento."
+      },
+      {
+        title: "Leitura da resposta", category: "Chat e agentes",
+        prompt: "Considere uma resposta bem-sucedida, sem streaming, da API Chat Completions. Qual expressão normalmente acessa o texto da primeira resposta?",
+        code: "response = client.chat.completions.create(\n    model=deployment_name,\n    messages=messages\n)",
+        options: ["response.messages[0].text", "response.choices[0].message.content", "response.prompt.content", "response.model.answer"],
+        answer: 1,
+        explanation: "Em Chat Completions sem streaming, choices contém as alternativas retornadas. A primeira é choices[0], e seu texto fica em message.content. As outras expressões não correspondem a essa estrutura."
+      },
+      {
+        title: "Histórico da conversa", category: "Chat e agentes",
+        prompt: 'O cliente envia apenas a pergunta atual em cada chamada. A usuária pergunta “E quais são suas limitações?”, mas o modelo não recebe a pergunta anterior. Qual alteração permite enviar esse contexto?',
+        options: ["Aumentar o tempo de espera da requisição.", "Usar sempre o mesmo texto no parâmetro model.", "Transformar todas as mensagens em mensagens system.", "Manter e enviar o histórico, incluindo mensagens user e respostas assistant."],
+        answer: 3,
+        explanation: "Enviar o histórico fornece o contexto das interações anteriores. Nessa chamada, repetir o nome da implantação não transmite a conversa. Os papéis user e assistant devem preservar quem disse cada mensagem."
+      },
+      {
+        title: "Streaming", category: "Chat e agentes",
+        prompt: "Uma aplicação quer apresentar a resposta progressivamente, conforme os trechos chegam. Qual implementação é adequada para Chat Completions?",
+        options: ["Usar stream=True e percorrer os eventos, lendo o conteúdo incremental disponível.", "Usar stream=False e percorrer os caracteres depois de receber tudo.", "Executar várias chamadas idênticas e mostrar uma palavra de cada resposta.", "Acessar response.choices[0].message.content antes de receber a resposta."],
+        answer: 0,
+        explanation: "Streaming fornece eventos incrementais, cujo texto pode ser lido de delta.content quando disponível. Alguns eventos não contêm texto. Animar uma resposta já recebida não é receber a geração por streaming."
+      },
+      {
+        title: "Ferramentas de um agente", category: "Chat e agentes",
+        prompt: "Um agente precisa consultar o status atualizado de um pedido em um sistema externo. Qual implementação atende melhor ao requisito?",
+        options: ["Colocar todos os possíveis status nas instruções do agente.", "Pedir ao modelo para estimar o status pelo número do pedido.", "Disponibilizar uma ferramenta que consulte o sistema e forneça o resultado ao agente.", "Aumentar o limite de tokens da resposta."],
+        answer: 2,
+        explanation: "Uma ferramenta permite consultar dados externos atualizados. Instruções e limites de tokens não fornecem o status real do pedido; pedir uma estimativa pode gerar uma resposta inventada."
+      },
+      {
+        title: "Escolha da operação", category: "Análise de texto",
+        prompt: 'Uma aplicação recebe avaliações como “O atendimento foi excelente” e precisa classificá-las como positivas, negativas ou neutras. Qual operação deve implementar?',
+        options: ["Reconhecimento de entidades.", "Análise de sentimento.", "Extração de frases-chave.", "Reconhecimento de fala."],
+        answer: 1,
+        explanation: "Análise de sentimento identifica a polaridade do texto. Entidades identificam elementos como pessoas e lugares; frases-chave destacam tópicos; reconhecimento de fala transforma áudio em texto."
+      },
+      {
+        title: "Processamento de resultados", category: "Análise de texto",
+        prompt: "Uma análise em lote pode retornar tanto resultados válidos quanto erros individuais. Qual lógica é mais adequada?",
+        options: ["Acessar a propriedade de sentimento de todos os resultados sem verificações.", "Considerar qualquer documento com erro como neutro.", "Descartar silenciosamente todos os resultados do lote se um falhar.", "Verificar erros por documento, tratar os resultados válidos e informar as falhas."],
+        answer: 3,
+        explanation: "Erros individuais devem ser tratados explicitamente, sem invalidar resultados válidos. Um erro não equivale a sentimento neutro, e acessar propriedades de sucesso em um resultado de erro pode falhar."
+      },
+      {
+        title: "Reconhecimento de fala", category: "Fala e áudio",
+        prompt: "O que esse código do Azure Speech SDK faz?",
+        code: "result = recognizer.recognize_once_async().get()",
+        options: ["Executa uma operação de reconhecimento de fala e aguarda seu resultado.", "Gera áudio a partir de um texto.", "Inicia uma transcrição contínua que nunca termina.", "Seleciona automaticamente uma voz de síntese."],
+        answer: 0,
+        explanation: "recognize_once_async realiza reconhecimento pontual, e .get() aguarda seu resultado. Não é reconhecimento contínuo nem síntese de fala."
+      },
+      {
+        title: "Idioma do reconhecimento", category: "Fala e áudio",
+        prompt: "Uma aplicação deve reconhecer fala em português brasileiro. Qual configuração é apropriada?",
+        options: ['speech_config.speech_synthesis_voice_name = "pt-BR"', 'speech_config.speech_recognition_language = "Portuguese"', 'speech_config.speech_recognition_language = "pt-BR"', 'speech_config.language = ".br"'],
+        answer: 2,
+        explanation: "speech_recognition_language define o idioma esperado no reconhecimento; pt-BR é a localidade de português brasileiro. speech_synthesis_voice_name seleciona uma voz de saída, não o idioma da transcrição."
+      },
+      {
+        title: "Tratamento do resultado", category: "Fala e áudio",
+        prompt: "Antes de utilizar result.text como uma transcrição reconhecida com sucesso, qual condição deve ser verificada?",
+        options: ["result.reason == speechsdk.ResultReason.Canceled", "result.reason == speechsdk.ResultReason.RecognizedSpeech", "result.reason == speechsdk.ResultReason.NoMatch", "result.text is None"],
+        answer: 1,
+        explanation: "RecognizedSpeech indica reconhecimento bem-sucedido. NoMatch indica que não foi possível reconhecer fala; Canceled exige verificar os detalhes do cancelamento e possíveis erros."
+      },
+      {
+        title: "Síntese de voz", category: "Fala e áudio",
+        prompt: "Qual trecho converte texto em fala usando o Azure Speech SDK?",
+        options: ["recognizer.recognize_once_async().get()", "speech_config.speech_recognition_language = texto", "audio_config.read_text(texto)", "synthesizer.speak_text_async(texto).get()"],
+        answer: 3,
+        explanation: "speak_text_async sintetiza fala a partir do texto, e .get() aguarda o resultado. O recognizer faz a operação inversa: reconhecimento de fala."
+      },
+      {
+        title: "Prompt falado com modelo multimodal", category: "Fala e áudio",
+        prompt: "Um modelo implantado oferece suporte a entrada de áudio. A aplicação deve enviar uma pergunta falada diretamente para ele. Qual abordagem é correta?",
+        options: ["Enviar os dados de áudio no formato aceito pela API e pelo modelo.", "Enviar somente o caminho local do arquivo em uma mensagem de texto.", 'Alterar o papel da mensagem para "microphone".', "Enviar qualquer arquivo binário sem identificar seu formato."],
+        answer: 0,
+        explanation: "O áudio precisa ser fornecido conforme o contrato da API e as capacidades do modelo, incluindo formato e codificação quando exigidos. Um caminho local em texto não disponibiliza o arquivo ao serviço."
+      },
+      {
+        title: "Imagem no prompt", category: "Visão e geração de imagens",
+        prompt: "Uma aplicação precisa perguntar a um modelo multimodal o que aparece em uma fotografia. Qual implementação é adequada?",
+        options: ['Enviar apenas "foto.jpg" no texto, sem disponibilizar o arquivo.', "Usar um modelo que aceita apenas texto e configurar uma voz.", "Enviar a pergunta e a imagem em uma estrutura de entrada suportada pelo modelo.", "Renomear a fotografia para uma extensão de texto."],
+        answer: 2,
+        explanation: "O modelo precisa receber efetivamente a imagem, por exemplo em uma URL acessível ou dados codificados aceitos pela API. Apenas enviar seu nome ou mudar a extensão não fornece conteúdo visual."
+      },
+      {
+        title: "Geração versus análise de imagem", category: "Visão e geração de imagens",
+        prompt: 'A aplicação deve criar uma ilustração de “um robô estudando em uma biblioteca”. Qual operação corresponde ao requisito?',
+        options: ["Extrair o texto de uma imagem existente.", "Enviar o prompt a um modelo com capacidade de geração de imagens.", "Detectar objetos em uma fotografia.", "Executar análise de sentimento sobre o prompt."],
+        answer: 1,
+        explanation: "Criar uma imagem nova exige um modelo com capacidade de geração de imagens. OCR e detecção de objetos analisam imagens existentes, e análise de sentimento não gera imagens."
+      },
+      {
+        title: "Operação de longa duração", category: "Content Understanding",
+        prompt: "Qual é a função de poller.result() neste trecho do SDK de Content Understanding?",
+        code: "poller = client.begin_analyze(\n    analyzer_id=analyzer_id,\n    inputs=[AnalysisInput(url=document_url)]\n)\n\nresult = poller.result()",
+        options: ["Criar um novo analisador.", "Retornar imediatamente o endereço do documento.", "Cancelar a análise caso ela não tenha terminado.", "Aguardar a conclusão da operação e obter o resultado, propagando uma eventual falha."],
+        answer: 3,
+        explanation: "begin_analyze inicia uma operação de longa duração e retorna um poller. result() aguarda sua conclusão e obtém o resultado; uma falha pode ser propagada como exceção. Não cria um analisador nem cancela automaticamente a análise."
+      },
+      {
+        title: "Extração estruturada", category: "Content Understanding",
+        prompt: "Uma aplicação deve extrair de notas fiscais os campos fornecedor, data e valor total, para processamento posterior. Qual abordagem atende melhor ao requisito?",
+        options: ["Usar um analisador de Content Understanding com um esquema adequado aos campos desejados e processar os valores retornados.", "Solicitar somente uma descrição livre e depender da posição das palavras.", "Aplicar análise de sentimento ao documento.", "Converter cada página em áudio antes de procurar os valores."],
+        answer: 0,
+        explanation: "Um esquema adequado define os campos e tipos esperados, permitindo processar informações estruturadas. Uma descrição livre não oferece a mesma estrutura; sentimento e conversão em áudio não atendem ao objetivo de extração."
+      }
+    ];
+
+    const form = document.getElementById("quiz");
+    const container = document.getElementById("questions");
+    const results = document.getElementById("results");
+    const validation = document.getElementById("validation");
+    const finish = document.getElementById("finish");
+    const letters = ["A", "B", "C", "D"];
+    let finalized = false;
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    questions.forEach((question, index) => {
+      const fieldset = element("fieldset");
+      fieldset.id = `question-${index + 1}`;
+      fieldset.append(element("legend", `${index + 1}. ${question.title}`));
+      fieldset.append(element("p", question.category, "category"));
+      fieldset.append(element("p", question.prompt));
+      if (question.code) {
+        const pre = element("pre");
+        pre.append(element("code", question.code));
+        fieldset.append(pre);
+      }
+      question.options.forEach((option, optionIndex) => {
+        const label = element("label", undefined, "option");
+        const input = element("input");
+        input.type = "radio";
+        input.name = `q${index + 1}`;
+        input.value = String(optionIndex);
+        label.append(input, element("span", `${letters[optionIndex]}) ${option}`));
+        fieldset.append(label);
+      });
+      const feedback = element("div", undefined, "feedback");
+      feedback.hidden = true;
+      fieldset.append(feedback);
+      container.append(fieldset);
+    });
+
+    function updateProgress() {
+      const count = form.querySelectorAll('input[type="radio"]:checked').length;
+      document.getElementById("progress").value = count;
+      document.getElementById("progress-text").textContent = `${count} de ${questions.length} respondidas`;
+    }
+
+    form.addEventListener("change", (event) => {
+      if (finalized || !event.target.matches('input[type="radio"]')) return;
+      event.target.closest("fieldset").classList.remove("missing");
+      validation.textContent = "";
+      updateProgress();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (finalized) return;
+      const answers = new FormData(form);
+      const missing = [];
+      questions.forEach((question, index) => {
+        const unanswered = !answers.has(`q${index + 1}`);
+        document.getElementById(`question-${index + 1}`).classList.toggle("missing", unanswered);
+        if (unanswered) missing.push(index + 1);
+      });
+      if (missing.length) {
+        validation.textContent = `Responda todas as questões antes de finalizar. Faltam: ${missing.join(", ")}.`;
+        document.querySelector(`#question-${missing[0]} input`).focus();
+        return;
+      }
+
+      finalized = true;
+      validation.textContent = "";
+      let correctCount = 0;
+      const errorList = document.getElementById("error-list");
+      errorList.replaceChildren();
+      questions.forEach((question, index) => {
+        const selected = Number(answers.get(`q${index + 1}`));
+        const correct = selected === question.answer;
+        if (correct) correctCount++;
+        const fieldset = document.getElementById(`question-${index + 1}`);
+        fieldset.classList.add(correct ? "correct" : "incorrect");
+        const feedback = fieldset.querySelector(".feedback");
+        feedback.replaceChildren(
+          element("p", correct ? "Você acertou!" : "Você errou.", correct ? "status-correct" : "status-incorrect"),
+          element("p", `Sua resposta: ${letters[selected]}) ${question.options[selected]}`),
+          element("p", `Resposta correta: ${letters[question.answer]}) ${question.options[question.answer]}`),
+          element("p", `Justificativa: ${question.explanation}`)
+        );
+        feedback.hidden = false;
+        if (!correct) {
+          const item = element("li");
+          const link = element("a", `${index + 1}. ${question.title}`);
+          link.href = `#question-${index + 1}`;
+          item.append(link);
+          errorList.append(item);
+        }
+      });
+      form.querySelectorAll('input[type="radio"]').forEach((input) => { input.disabled = true; });
+      finish.disabled = true;
+      finish.textContent = "Simulado finalizado";
+      const percentage = correctCount / questions.length * 100;
+      document.getElementById("percentage").textContent = `${percentage.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% de acerto`;
+      document.getElementById("score").textContent = `${correctCount} acertos e ${questions.length - correctCount} erros em ${questions.length} questões.`;
+      if (correctCount === questions.length) errorList.append(element("li", "Nenhum erro. Você acertou todas as questões!"));
+      results.hidden = false;
+      results.focus();
+      results.scrollIntoView({ block: "start" });
+    });
+
+    document.getElementById("restart").addEventListener("click", () => {
+      form.reset();
+      finalized = false;
+      results.hidden = true;
+      validation.textContent = "";
+      form.querySelectorAll('input[type="radio"]').forEach((input) => { input.disabled = false; });
+      container.querySelectorAll("fieldset").forEach((fieldset) => {
+        fieldset.classList.remove("missing", "correct", "incorrect");
+        const feedback = fieldset.querySelector(".feedback");
+        feedback.hidden = true;
+        feedback.replaceChildren();
+      });
+      finish.disabled = false;
+      finish.textContent = "Finalizar e ver resultado";
+      updateProgress();
+      container.querySelector("input").focus();
+    });
+  </script>
+</body>
+</html>

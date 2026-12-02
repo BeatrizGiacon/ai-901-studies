@@ -1,9 +1,13 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 from openai import OpenAI
 from azure.identity import DefaultAzureCredential # para saber como estou autenticada no ambiente
 from azure.identity import get_bearer_token_provider
 
-endpoint = "https://f-ai-901.services.ai.azure.com/openai/v1"
-deployment_name = "gpt-5.4"
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
 
 token_provider = get_bearer_token_provider(
     DefaultAzureCredential(),
@@ -65,4 +69,4 @@ while True:
     
     #usa uma rota da api para fazer uma requisição e enviar uma entrada (que seria o input) e obter uma resposta do modelo indicado
     #a resposta é em json extenso e você pode printar apenas o texto de saida 
-    print("ChatGPT:", assistant_response)
+    print("Chat:", assistant_response)

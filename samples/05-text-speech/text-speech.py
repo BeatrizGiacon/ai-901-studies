@@ -1,10 +1,11 @@
 import os
+from pathlib import Path
 import azure.cognitiveservices.speech as speechsdk
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
 
-load_dotenv()
-endpoint = os.getenv("AZURE_textSpeech_ENDPOINT")
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+endpoint = os.environ["AZURE_textSpeech_ENDPOINT"]
 
 credential = DefaultAzureCredential()
 
